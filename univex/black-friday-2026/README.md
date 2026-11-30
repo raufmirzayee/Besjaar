@@ -102,3 +102,30 @@ Checked in preview (Playwright, 1440 px and iPhone 13) on the homepage, `/collec
 The session's network was extended (new personal environment "Besjaar") to reach univexbv.com for this check.
 
 To make it live: Online Store → Themes → "Univex B.V – Black Friday" → ⋯ → Publish.
+
+## 30 Nov 2026, 23:01 UTC: end of the sale, outcome
+
+**Nothing was restored, because nothing was still at its Black Friday price.** The prices were re-read just before writing; the snapshot is in `prices-at-restore-2026-11-30T2301Z.json`.
+
+- **44 of the 57 variants** were given new prices, each with a new compare-at, on 30 Nov between about 18:54 and 19:38 UTC. These are no longer the +10%/−15% Black Friday pairs, so all were left alone as the task required.
+- **The other 13 variant IDs no longer exist.** The extra options were removed from 12 products, each now has one variant:
+  - Militaire Zaklamp: "+ batterijen" and "2 stuks";
+  - Hoofdlamp Bewegingssensor: 500 lumen;
+  - Deurbel: 2 ontvangers;
+  - both Sigarettendoosjes: zilver and goud;
+  - Keukenweegschaal: wit;
+  - Laptopstandaard: zilver;
+  - Twinmarkers: 168 stuks;
+  - Waterkoker Temperatuur: RVS;
+  - Douchekop 4 standen: "Met slang".
+- **The three user-set crossed-out prices** are still there after Black Friday:
+  - Rynex RC Stuntauto 44.99 / 49.99;
+  - Lynex Airstyler 7-in-1, now 73.37 / 89.99 (it was 83.37 / 99.99);
+  - Rynex Mini Massage Gun, now 25.99 / 37.79.
+- **Almost every product still shows a crossed-out price** (badges −10% to −54%). Exceptions: the two douchesets (198.00 and 300.00), Neusstrips and SD-kaartlezer.
+- **Likely typo:** Besjaar Douchekop 3 Sproeistanden is 19.95 with compare-at **2495.00**, so the product page shows "Bespaar 99%".
+- **Texts that no longer match the product options.** They still mention the removed choices:
+  - Deurbel: "Kies 1 of 2 ontvangers";
+  - Sigarettendoosjes: "in zwart, zilver en goud";
+  - Douchekop 4 standen: "Met of zonder slang", in the title, the text and the 4 translations.
+- **Theme.** The Black Friday line is gone from univexbv.com (date-gated). The announcement strip is back.

@@ -105,3 +105,16 @@ At the user's request, the two douchesets are 35% off again; everything else sta
 The storefront badges read "30% KORTING" on the 6 other products and "35% KORTING" on the sets.
 The top line in "Besjaar – Black Friday 30%" uses the smallest reduction, so it says "30% korting op alles". That is true for every product.
 The scheduled restore task now expects 162.49 for the sets.
+
+## 30 Nov 2026, 23:00 UTC (1 Dec 00:00 Amsterdam): end of the sale, outcome
+
+The scheduled task ran. The Shopify connector was on Univex Shop, so Univex was done first (see `univex/black-friday-2026/README.md`). Switching to Besjaar signed the connector out: it now needs the user to sign in again, so **nothing was written to Besjaar**. Checks were done from the public site instead.
+
+- **Prices.** 7 of the 8 variants were already back at their normal price before the task ran: 19.99, 9.99, 29.99, 25.99, 30.99, 9.99 and Design Doucheset 199.99. Someone had restored them.
+  - The 8th, the Complete Doucheset (variant 55801259819335, handle `besjaar-complete-doucheset`), returns 404 on the storefront. It was unpublished, deleted or renamed, and its price could not be checked.
+- **Theme.** The Black Friday line no longer shows on www.besjaar.eu; it is date-gated. The "Gratis verzending vanaf €25 · 30 dagen retourneren" strip is back.
+- **Discount codes.** The 7 paused codes had `startsAt` 2026-11-30T23:00:00Z, so by design they are active again from now. This was not verified in the admin because the connector is signed out.
+
+Still to do once the connector is signed in to Besjaar:
+- check the Complete Doucheset;
+- confirm the 7 codes show ACTIVE.
