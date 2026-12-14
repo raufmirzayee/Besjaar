@@ -137,10 +137,35 @@ with new wording, fetched with a cache-buster):
 
 Correction to the NL result above ("no links to old redirecting URLs left"): that check only looked
 for the old URLs on a fixed list. A full status check of every internal NL link (88 URLs) finds two
-more that redirect, in 8 NL records. Not fixed yet (waiting for a yes):
+more that redirect, in 8 NL records. Fixed on 2026-12-14 (only the link changed in each record):
 
 - /blogs/gids/douchekop-kopen -> /blogs/gids/douchekop-kiezen: collection douchekoppen
 - /blogs/gids/kalkaanslag-douchekop-verwijderen -> /blogs/gids/douchekop-ontkalken-azijn-of-citroenzuur:
   articles douche-woordenboek, douchekop-kalk-5-signalen, douchekop-kiezen,
   waterbesparende-douchekop-hoeveel-bespaar-je, waterhardheid-per-provincie,
   besjaar-gids-in-vijf-talen, gasprijs-omhoog-douche-besparen
+
+In douchekop-kiezen the "kalkaanslag verwijderen en voorkomen" link now points to the same article as
+the link just before it ("douchekop ontkalken: azijn of citroenzuur?"). Both texts describe that page.
+
+Changing the Dutch text changes its fingerprint, so Translate & Adapt will mark the en/de/fr/es
+translations of these 8 records as outdated. They are still shown as before; their links were already
+fixed in the earlier rounds.
+
+Live check: the 8 pages load (200) with neither old URL left, and both new targets load (200).
+
+## 4. Pages competing for the same keywords (Seobility, 2026-12-14)
+
+- /blogs/news and /blogs/news?page=2: the blog showed 12 posts per page, so the 13 News posts were
+  split over 2 pages with the same H1 and description. Theme change, published on the live theme
+  (sections/main-blog.liquid, snippets/seo-head.liquid):
+  - 24 posts per page. News now fits on one page and page 1 no longer links to page 2. The Gids
+    (36 posts) has 2 pages: 24 and 12.
+  - On page 2 and later the H1 and the meta description end with the page number in the page
+    language, like the title already did: "Gids – Pagina 2", "Guides – Page 2", "Ratgeber – Seite 2".
+  - Live check: /blogs/news shows 13 posts with no pager; /blogs/gids?page=2 (nl, en, de) shows the
+    page number in title, H1 and description; page 1 is unchanged.
+  - /blogs/news?page=2 still answers 200 with an empty list (Shopify does this for any page number past
+    the end). Nothing links to it any more.
+- The two met-slang products: left unchanged. They are different products (with and without filter)
+  and their titles already say so.
