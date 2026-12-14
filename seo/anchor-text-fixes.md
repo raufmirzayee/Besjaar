@@ -87,4 +87,5 @@ Translated sites (crawl of the en/de/fr/es sitemaps, 80 pages each):
   - article douchekop-cadeau-sinterklaas-kerst: /xx/pages/shipping-policy and /xx/pages/refund-policy
     (should be /xx/policies/...), plus /xx/collections/showerhead in the stored text
   - collection regendouchekoppen: the XL rain shower head links use the Dutch product handles
-- English fixed with translationsRegister (body_html, locale en). German, French and Spanish not yet changed.
+- Fixed with translationsRegister (body_html) in en, de, fr and es: links only, now pointing to the translated
+  handles (/xx/policies/..., /xx/collections/<translated douchekoppen handle>, translated XL product handles).
