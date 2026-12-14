@@ -89,3 +89,29 @@ Translated sites (crawl of the en/de/fr/es sitemaps, 80 pages each):
   - collection regendouchekoppen: the XL rain shower head links use the Dutch product handles
 - Fixed with translationsRegister (body_html) in en, de, fr and es: links only, now pointing to the translated
   handles (/xx/policies/..., /xx/collections/<translated douchekoppen handle>, translated XL product handles).
+- English wording of the gift article (douchekop-cadeau-sinterklaas-kerst) now matches the Dutch:
+  link text "Shower head with filter" -> "Besjaar Shower Head with Filter". Live page checked.
+
+Correction to the translated-site check above: the link script only read links written with double
+quotes (`href="..."`). Links with single quotes (`href='...'`) were missed. A re-run that reads both
+finds 62 redirecting link URLs in 43 translated article texts (10 en, 11 de, 11 fr, 11 es), in these
+articles: ontkalken (descale), kalk-water-droge-huid, hard-water-haar, douchekop-kalk-5-signalen,
+kalkvlekken-douchewand-voorkomen, regendouche-of-handdouche, douche-woordenboek,
+waterhardheid-per-provincie, wat-is-besjaar, is-besjaar-betrouwbaar (de/fr/es) and the news post
+about the guide in five languages. They use Dutch handles (products, guides, collection
+douchekop-met-filter, pages about-us/contact-us/faqs/reviews/zakelijk in de/fr/es) or
+/xx/collections/showerhead, and each 301-redirects to the translated handle. Not fixed yet.
+The NL pages have no single-quoted internal links, so the NL results stand.
+
+English wording still behind the Dutch round-1 changes (not changed yet):
+
+- douchekop-kiezen: "Besjaar Shower Head with Hose" -> "Besjaar Shower Head with Hose, 3 modes"
+- descale article: "shower head with a filter" -> "Besjaar Shower Head with Filter"
+- replace in 5 minutes: "shower head with filter" -> "Besjaar Shower Head with Filter"
+- flush after holiday: "Shower Head with Filter" -> "Besjaar Shower Head with Filter"
+- club benefits: "Go to [log in] on besjaar.eu" -> "Go to [log in on besjaar.eu]"
+- manual: "on its own" / "with hose" (twice each) -> "3 modes, on its own", "3 modes, with hose",
+  "with filter, on its own", "with filter and hose"
+- collections shower-heads, filter-shower-heads, shower-filters: "filtered shower head" ->
+  "Besjaar Shower Head with Filter"
+- product 4 spray modes: "Besjaar shower head with hose" -> "Besjaar shower head with hose, 4 modes"
