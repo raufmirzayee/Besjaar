@@ -55,3 +55,24 @@ Found in:
 | "Vervangfilters" | Collections douchekop-met-filter and douchekoppen link to /collections/shower-filter | Point to /products/besjaar-douchefilter, like the articles |
 | "inloggen" | News besjaar-club-ledenvoordeel links to /account/login (header uses /customer_authentication/redirect) | Link the longer phrase "inloggen op besjaar.eu" |
 | "douchekop met filter" | Product link in Gids douchekop-ontkalken-azijn-of-citroenzuur, douchekop-vervangen-in-5-minuten; News douche-doorspoelen-na-vakantie, douchekop-cadeau-sinterklaas-kerst; collections douchefilters, douchekop-met-filter, douchekoppen | Generic mentions → /collections/douchekop-met-filter; product mentions → text "Douchekop met filter, 10 standen" |
+
+## Status (2026-12-14)
+
+Done and live:
+
+- Theme: all fixes in section 1 (hidden product name on CTA buttons, variant pills, pagination,
+  search suggestions; full card titles clamped with CSS). Published.
+- Content: 15 articles, collections douchekoppen / douchekop-met-filter / douchefilters, and the
+  description of product besjaar-douchekop-4-sproeistanden.
+
+Re-crawl of the 80 NL pages after the changes: 3 duplicate anchor texts left (was 22).
+
+| Text | Why | Fix |
+|---|---|---|
+| "Besjaar douchekoppen" | 6 pages still link to /collections/showerhead, 7 now link to /collections/douchekoppen | Change the href in articles douchekop-kalk-5-signalen, doucheslang-kiezen, pauzeknop-douchekop-besparen, besjaar-assortiment-welke-douchekop, hond-wassen-onder-de-douche and collection douchesets |
+| "Bekijk alle Besjaar douchekoppen" | 7 pages still link to /collections/showerhead, 2 now link to /collections/douchekoppen | Change the href in articles doucheafvoer-stinkt-of-loopt-traag, douchekop-hoge-waterdruk, douchekop-lage-waterdruk, douchekop-lekt-oplossen, douchekop-vervangen-huurwoning, roze-zwarte-aanslag-douche, gasprijs-omhoog-douche-besparen |
+| "Welke Besjaar-douchekop past bij jou?" | Table of contents in douchekop-kiezen jumps to `#besjaar` on the same page | None needed |
+
+Other old links that still redirect (no clashing text): /collections/showerhead in 6 more places,
+/collections/shower-filter ("Besjaar douchefilters") in 4 articles, /pages/contact-us in 3 places,
+/pages/refund-policy and /pages/faqs once each.
