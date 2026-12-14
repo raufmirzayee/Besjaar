@@ -205,8 +205,22 @@ body read just before it):
 | lage-waterdruk-in-de-douche-... | krijg, krachtigere | + "Zo krijg je weer een krachtigere waterstraal." |
 | nieuw-in-de-gids-oktober-2026 | praktische | "... zeven nieuwe, praktische artikelen ..." |
 
-Translate & Adapt now marks the en/de/fr/es translations of these 16 articles as outdated; they are
-still served unchanged.
+Translations of these 16 articles (done 2026-12-14, live): the en, de, fr and es body_html of each
+article got the same sentence change as the Dutch, using the words of the translated H1 where
+natural (e.g. "shower glossary ... from G½ to flow class", "diesen Winter", "Offrir un pommeau de
+douche n'est pas ...", "siete nuevos artículos prácticos"). Registered against the current Dutch
+fingerprint, so none of the 16 articles has an outdated field left in any language. Each write was
+diffed against the translation read just before it: every change falls inside the target sentence.
+Two typos of mine were caught that way and fixed straight after: a French link text in hoge-druk
+("et in bad") and the German ID.nl source URL in regendouche-of-handdouche ("met-einer").
+Live check: 7 translated pages (all four languages) show the new sentences.
+
+Links with Dutch handles in translated texts: several translated bodies store double-quoted links
+with Dutch handles (e.g. /en/products/besjaar-douchekop-3-sproeistanden-..., /de/blogs/gids/
+douchekop-ontkalken-azijn-of-citroenzuur). Requested directly these 301 to the translated handle,
+but the theme rewrites double-quoted links when it renders, so the live pages (9 checked) contain
+only translated handles. No single-quoted link in these 64 bodies uses a Dutch handle. No change
+needed.
 
 Theme (committed and published on the live theme):
 
@@ -222,3 +236,22 @@ Theme (committed and published on the live theme):
 
 Live check: all 24 pages load (200), and every H1 word (stopwords aside) now appears in the page's
 main text, both as whole hyphenated words and as their parts.
+
+Theme texts in en/de/fr/es (committed 2026-12-14 as version 6cb4538, waiting to be published).
+H1 words missing on the live translated pages before the change: Club en "savings", de "sparen,
+jedem", es "ahorra" (fr none); Zakelijk en "larger", de "größeren", fr/es "grandes"; Over ons en
+"way, choose" (de/fr/es use the page title "Über uns" etc. as H1).
+
+- Club (sections/besjaar-club-program.liquid, t_intro_both and t_intro_r): en "... and savings on
+  every set of replacement filters: a member price with [R]% off ..."; de "... und kannst bei
+  jedem Set Ersatzfilter sparen: ein Mitgliederpreis mit [R] % Rabatt ..."; es "..., y cada juego
+  de filtros de recambio te ahorra dinero: un precio de miembro con un [R] % ...". fr unchanged.
+- Zakelijk (sections/besjaar-b2b.liquid, t_intro): en "Request a quote for larger quantities of
+  showerheads, ..."; de "... komplette Sets in größeren Stückzahlen an."; fr "Demandez un devis pour
+  de plus grandes quantités de pommeaux, ..."; es "... conjuntos completos en grandes cantidades."
+- Over ons (locales/*.json, about.lead), mirroring "Eén collectie, één duidelijkere keuze.":
+  en "One range, a clearer way to choose."; de "Ein Sortiment, der klarere Weg zur Auswahl.";
+  fr "Une seule gamme, une façon plus claire de choisir."; es "Una sola gama, una forma más clara
+  de elegir."
+
+All four locale files still parse (jq --jsonc).
