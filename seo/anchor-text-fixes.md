@@ -79,5 +79,12 @@ Re-crawl of the 80 NL pages afterwards:
 - No links to old redirecting URLs left in the NL pages.
 - Visible text of every page is unchanged; only the planned hrefs differ.
 
-Not changed (outside this task): the English header and footer menus still link to
-/en/pages/about-us, /en/pages/contact-us and /en/pages/faqs.
+Translated sites (crawl of the en/de/fr/es sitemaps, 80 pages each):
+
+- The English menu links (/en/pages/about-us, /en/pages/contact-us, /en/pages/faqs) are the translated
+  English handles and load directly (200). No change needed.
+- The only redirecting internal links were in two translated texts, in every language:
+  - article douchekop-cadeau-sinterklaas-kerst: /xx/pages/shipping-policy and /xx/pages/refund-policy
+    (should be /xx/policies/...), plus /xx/collections/showerhead in the stored text
+  - collection regendouchekoppen: the XL rain shower head links use the Dutch product handles
+- English fixed with translationsRegister (body_html, locale en). German, French and Spanish not yet changed.
