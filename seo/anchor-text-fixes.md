@@ -94,16 +94,20 @@ Translated sites (crawl of the en/de/fr/es sitemaps, 80 pages each):
 
 Correction to the translated-site check above: the link script only read links written with double
 quotes (`href="..."`). Links with single quotes (`href='...'`) were missed. A re-run that reads both
-finds 62 redirecting link URLs in 43 translated article texts (10 en, 11 de, 11 fr, 11 es), in these
-articles: ontkalken (descale), kalk-water-droge-huid, hard-water-haar, douchekop-kalk-5-signalen,
-kalkvlekken-douchewand-voorkomen, regendouche-of-handdouche, douche-woordenboek,
-waterhardheid-per-provincie, wat-is-besjaar, is-besjaar-betrouwbaar (de/fr/es) and the news post
-about the guide in five languages. They use Dutch handles (products, guides, collection
-douchekop-met-filter, pages about-us/contact-us/faqs/reviews/zakelijk in de/fr/es) or
-/xx/collections/showerhead, and each 301-redirects to the translated handle. Not fixed yet.
-The NL pages have no single-quoted internal links, so the NL results stand.
+found 62 redirecting link URLs in 43 translated article texts (10 en, 11 de, 11 fr, 11 es). They used
+Dutch handles (products, guides, collection douchekop-met-filter, pages about-us/contact-us/faqs/
+reviews/zakelijk in de/fr/es) or /xx/collections/showerhead, and each 301-redirected to the
+translated handle. The theme rewrites double-quoted Dutch handles to the translated ones when it
+renders a page, but not single-quoted ones, which is why only those redirected.
 
-English wording still behind the Dutch round-1 changes (not changed yet):
+Fixed (translationsRegister, body_html, one call per article): all 43 texts in 11 articles:
+ontkalken (descale), kalk-water-droge-huid, hard-water-haar, kalkvlekken-douchewand-voorkomen,
+regendouche-of-handdouche, douchekop-kalk-5-signalen, douche-woordenboek,
+waterhardheid-per-provincie, besjaar-gids-in-vijf-talen, wat-is-besjaar (en/de/fr/es) and
+is-besjaar-betrouwbaar (de/fr/es). Only href values changed; every link now uses the translated
+handle of its target. All 62 targets were checked first and load directly (200).
+
+English wording brought in line with the Dutch round-1 changes (done, live):
 
 - douchekop-kiezen: "Besjaar Shower Head with Hose" -> "Besjaar Shower Head with Hose, 3 modes"
 - descale article: "shower head with a filter" -> "Besjaar Shower Head with Filter"
@@ -111,7 +115,23 @@ English wording still behind the Dutch round-1 changes (not changed yet):
 - flush after holiday: "Shower Head with Filter" -> "Besjaar Shower Head with Filter"
 - club benefits: "Go to [log in] on besjaar.eu" -> "Go to [log in on besjaar.eu]"
 - manual: "on its own" / "with hose" (twice each) -> "3 modes, on its own", "3 modes, with hose",
-  "with filter, on its own", "with filter and hose"
+  "with filter, on its own", "with filter and hose". The "Besjaar Club" link in the manual now goes
+  to /en/pages/besjaar-club, as in the Dutch text.
 - collections shower-heads, filter-shower-heads, shower-filters: "filtered shower head" ->
   "Besjaar Shower Head with Filter"
 - product 4 spray modes: "Besjaar shower head with hose" -> "Besjaar shower head with hose, 4 modes"
+
+In these English records the stored Dutch handles were also replaced by the English ones. The page
+looks the same, because the theme already rewrote those links.
+
+Live check of the changed pages: in progress.
+
+Correction to the NL result above ("no links to old redirecting URLs left"): that check only looked
+for the old URLs on a fixed list. A full status check of every internal NL link (88 URLs) finds two
+more that redirect, in 8 NL records. Not fixed yet (waiting for a yes):
+
+- /blogs/gids/douchekop-kopen -> /blogs/gids/douchekop-kiezen: collection douchekoppen
+- /blogs/gids/kalkaanslag-douchekop-verwijderen -> /blogs/gids/douchekop-ontkalken-azijn-of-citroenzuur:
+  articles douche-woordenboek, douchekop-kalk-5-signalen, douchekop-kiezen,
+  waterbesparende-douchekop-hoeveel-bespaar-je, waterhardheid-per-provincie,
+  besjaar-gids-in-vijf-talen, gasprijs-omhoog-douche-besparen
