@@ -167,6 +167,11 @@ Live check: the 8 pages load (200) with neither old URL left, and both new targe
     page number in title, H1 and description; page 1 is unchanged.
   - /blogs/news?page=2 still answers 200 with an empty list (Shopify does this for any page number past
     the end). Nothing links to it any more.
+  - Follow-up, published the same day (snippets/meta-tags.liquid): a blog page number past the last
+    page now gets noindex,follow. The check uses the same 24 posts per page as main-blog.liquid, so the
+    two must change together. Live check: /blogs/news?page=2, /en/blogs/news?page=2 and
+    /blogs/gids?page=3 are noindex; /blogs/news, /blogs/gids and /blogs/gids?page=2 (nl, en) stay
+    index.
 - The two met-slang products: left unchanged. One has a filter and 10 modes, the other has no filter
   and 3 modes. Sharing words like "douchekop", "slang" and "standen" is normal for two versions of one
   product line, and renaming the 3-mode product away from "douchekop met slang" could lose search
