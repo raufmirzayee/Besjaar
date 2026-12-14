@@ -176,3 +176,49 @@ Live check: the 8 pages load (200) with neither old URL left, and both new targe
   and 3 modes. Sharing words like "douchekop", "slang" and "standen" is normal for two versions of one
   product line, and renaming the 3-mode product away from "douchekop met slang" could lose search
   traffic.
+
+## 5. Keywords from H1 heading not found in text (Seobility, 2026-12-14)
+
+The audit (crawl of 2026-11-19) listed 27 pages. Already handled before this round: the descaling
+article and "twee designs vergeleken" now redirect, and the Black Friday article is unpublished (404).
+On the other 24 the H1 stays as it is; one sentence near the top of the text now uses the missing words.
+
+Dutch articles (articleUpdate, only that sentence changed; checked by diffing each write against the
+body read just before it):
+
+| Article | Missing H1 words | Change |
+|---|---|---|
+| beste-douchekop-met-filter-vergeleken | vergeleken | "We hebben ze eerlijk vergeleken en naast elkaar gezet, ..." |
+| douche-woordenboek | G½, douche-woordenboek | "In dit douche-woordenboek ... uit, van G½ tot volumestroomklasse, ..." |
+| douchefilter-kosten-per-jaar | doorgerekend | "Hieronder zijn de Besjaar-filters eerlijk doorgerekend, ..." |
+| douchekop-lage-waterdruk | wél, lekker, doucht | "... het meeste uit je douche haalt en wél lekker doucht." |
+| douchekop-met-filter-duitsland | echt, hebt | + "Hieronder lees je wat je in Duitsland echt nodig hebt." |
+| douchekop-vervangen-wanneer | vervanging, toe, levensduur, weggooien | first paragraph reworded, same facts |
+| doucheslang-kiezen | uitgelegd | "... waar je op let: lengte, aansluiting en anti-draai, kort uitgelegd." |
+| hoe-werkt-een-douchefilter | uitgelegd | "Hieronder staan de filtertypes uitgelegd, zonder marketingpraat." |
+| hoge-druk-douchekop-wat-betekent-dat | eigenlijk | "Wat betekent 'hoge druk' dan eigenlijk?" |
+| is-besjaar-betrouwbaar | betrouwbaar, ervaringen | "Twijfel je of Besjaar betrouwbaar is? ... de feiten en de ervaringen van kopers, ..." |
+| regendouche-of-handdouche | past, jou | + "Hieronder lees je wat bij jou past." |
+| besjaar-assortiment-welke-douchekop | jou, hele, assortiment, vergeleken | "In dit overzicht is het hele assortiment vergeleken: ... welke bij jou past." |
+| douchekop-cadeau-sinterklaas-kerst | geven | "Een douchekop cadeau geven is niet het eerste waar je aan denkt, ..." |
+| gasprijs-omhoog-douche-besparen | winter | "Wat betekent de stijging deze winter voor je douche, ..." |
+| lage-waterdruk-in-de-douche-... | krijg, krachtigere | + "Zo krijg je weer een krachtigere waterstraal." |
+| nieuw-in-de-gids-oktober-2026 | praktische | "... zeven nieuwe, praktische artikelen ..." |
+
+Translate & Adapt now marks the en/de/fr/es translations of these 16 articles as outdated; they are
+still served unchanged.
+
+Theme (committed and published on the live theme):
+
+- Homepage hero subtitle, 5 languages: NL in templates/index.json (text_nl), en/de/fr/es in
+  sections/besjaar-wow-hero.liquid. Each now ends with the H1 words, e.g. NL "... met of zonder filter
+  en slang: comfortabel onder de douche, zuinig met water en energie."
+- Over ons (locales/nl.json, about lead): + "Eén collectie, één duidelijkere keuze." Both spellings of
+  "één" are in the text, so it matches however the H1's "Eén" is lowercased.
+- Besjaar Club (sections/besjaar-club-program.liquid, NL t_intro_both and t_intro_r): "... voordeel bij
+  elke set vervangfilters: een ledenprijs met [R]% korting, ..."
+- Zakelijk (sections/besjaar-b2b.liquid, NL t_intro): "Vraag een offerte aan voor grotere aantallen
+  douchekoppen, filters of complete sets."
+
+Live check: all 24 pages load (200), and every H1 word (stopwords aside) now appears in the page's
+main text, both as whole hyphenated words and as their parts.
