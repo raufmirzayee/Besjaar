@@ -237,7 +237,7 @@ Theme (committed and published on the live theme):
 Live check: all 24 pages load (200), and every H1 word (stopwords aside) now appears in the page's
 main text, both as whole hyphenated words and as their parts.
 
-Theme texts in en/de/fr/es (committed 2026-12-14 as version 6cb4538, waiting to be published).
+Theme texts in en/de/fr/es (committed 2026-12-14 as version 6cb4538, published the same day).
 H1 words missing on the live translated pages before the change: Club en "savings", de "sparen,
 jedem", es "ahorra" (fr none); Zakelijk en "larger", de "größeren", fr/es "grandes"; Over ons en
 "way, choose" (de/fr/es use the page title "Über uns" etc. as H1).
@@ -255,3 +255,11 @@ jedem", es "ahorra" (fr none); Zakelijk en "larger", de "größeren", fr/es "gra
   de elegir."
 
 All four locale files still parse (jq --jsonc).
+
+Live check after publishing (12 pages: Over ons, Club and Zakelijk in en/de/fr/es, cache-buster):
+all load (200). Club and Zakelijk show the new sentences in every language and have no H1 word
+missing from the main text any more; the same goes for the English Over ons page. The de/fr/es
+Over ons pages (/de/pages/ueber-uns, /fr/pages/a-propos, /es/pages/sobre-nosotros) do not use the
+theme's about section: they show the page's own translated content under the H1 "Über uns",
+"À propos de nous", "Sobre nosotros". So the new about.lead lines are stored but not shown there.
+On those pages "über" and "propos" appear only outside the main text (navigation).
