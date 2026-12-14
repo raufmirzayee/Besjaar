@@ -62,17 +62,22 @@ Done and live:
 
 - Theme: all fixes in section 1 (hidden product name on CTA buttons, variant pills, pagination,
   search suggestions; full card titles clamped with CSS). Published.
-- Content: 15 articles, collections douchekoppen / douchekop-met-filter / douchefilters, and the
-  description of product besjaar-douchekop-4-sproeistanden.
+- Content, round 1: 15 articles, collections douchekoppen / douchekop-met-filter / douchefilters,
+  and the description of product besjaar-douchekop-4-sproeistanden (link targets and link texts).
+- Content, round 2: every remaining link to an old redirecting URL in the NL content, links only:
+  24 articles, collection douchesets, pages reviews and track-order.
+  - /collections/showerhead -> /collections/douchekoppen
+  - /collections/shower-filter -> /collections/douchefilters
+  - /pages/contact-us -> /pages/contact
+  - /pages/refund-policy -> /policies/refund-policy
+  - /pages/faqs -> /pages/veelgestelde-vragen
 
-Re-crawl of the 80 NL pages after the changes: 3 duplicate anchor texts left (was 22).
+Re-crawl of the 80 NL pages afterwards:
 
-| Text | Why | Fix |
-|---|---|---|
-| "Besjaar douchekoppen" | 6 pages still link to /collections/showerhead, 7 now link to /collections/douchekoppen | Change the href in articles douchekop-kalk-5-signalen, doucheslang-kiezen, pauzeknop-douchekop-besparen, besjaar-assortiment-welke-douchekop, hond-wassen-onder-de-douche and collection douchesets |
-| "Bekijk alle Besjaar douchekoppen" | 7 pages still link to /collections/showerhead, 2 now link to /collections/douchekoppen | Change the href in articles doucheafvoer-stinkt-of-loopt-traag, douchekop-hoge-waterdruk, douchekop-lage-waterdruk, douchekop-lekt-oplossen, douchekop-vervangen-huurwoning, roze-zwarte-aanslag-douche, gasprijs-omhoog-douche-besparen |
-| "Welke Besjaar-douchekop past bij jou?" | Table of contents in douchekop-kiezen jumps to `#besjaar` on the same page | None needed |
+- 1 duplicate anchor text left (was 22): "Welke Besjaar-douchekop past bij jou?" in the table of contents of
+  douchekop-kiezen jumps to `#besjaar` on the same page. No fix needed.
+- No links to old redirecting URLs left in the NL pages.
+- Visible text of every page is unchanged; only the planned hrefs differ.
 
-Other old links that still redirect (no clashing text): /collections/showerhead in 6 more places,
-/collections/shower-filter ("Besjaar douchefilters") in 4 articles, /pages/contact-us in 3 places,
-/pages/refund-policy and /pages/faqs once each.
+Not changed (outside this task): the English header and footer menus still link to
+/en/pages/about-us, /en/pages/contact-us and /en/pages/faqs.
