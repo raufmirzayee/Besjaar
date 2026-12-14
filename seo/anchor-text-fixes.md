@@ -124,7 +124,16 @@ English wording brought in line with the Dutch round-1 changes (done, live):
 In these English records the stored Dutch handles were also replaced by the English ones. The page
 looks the same, because the theme already rewrote those links.
 
-Live check of the changed pages: in progress.
+Live check afterwards (57 pages: the 44 translated pages with fixed links plus the English pages
+with new wording, fetched with a cache-buster):
+
+- None of the 62 old redirecting URLs appears on any of these pages any more.
+- Every link in the page content points to a URL that loads directly (200): 241 unique link targets,
+  all sitemap pages or policy pages.
+- Visible text is unchanged on all link-only pages. On the English pages the only text differences are
+  the planned wording changes listed above (the manual's model table now reads like the Dutch one).
+- Note for later checks: a fast bulk download with `--compressed` got Shopify's "Verifying your
+  connection" page instead of the real pages. Plain requests at 15 per minute worked.
 
 Correction to the NL result above ("no links to old redirecting URLs left"): that check only looked
 for the old URLs on a fixed list. A full status check of every internal NL link (88 URLs) finds two
