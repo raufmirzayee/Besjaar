@@ -296,4 +296,12 @@ Store content (Admin API; each diffed against the text read just before, only th
 Live check (12 URLs, cache-buster, no challenge pages): all 200; no title word missing from the main
 text on any of them. The H1 check gives the same result as before the change (nothing new missing).
 
-The en/de/fr/es body translations of the 6 store records are now marked outdated (24 translations).
+Translations (2026-12-15): the en/de/fr/es body translations of the 6 store records were updated
+(24 writes, no userErrors). In each, only the matching sentence changed (diffed against the read just
+before), worded after each page's own translated SEO title, e.g. contact en "For product advice or
+questions for customer support, ...", reviews de "woher diese Bewertungen und Erfahrungen stammen",
+douchekoppen fr "Envie d'acheter un nouveau pommeau de douche ? ... permettent une économie d'eau",
+product es "...: una columna de ducha efecto lluvia negra con pulsadores", article en "Below is the
+step-by-step guide, ...". The en/de/fr/es douchekoppen texts are shorter than the Dutch (no table or
+type/choice sections); only their first sentence was changed. Afterwards no translation of the 6
+records is outdated, and all 24 translated pages (200, no challenge page) show the new sentence.
