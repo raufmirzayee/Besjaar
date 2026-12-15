@@ -350,3 +350,48 @@ Open points:
   be opened from here (403), so it is not linked.
 - bol.com: unchanged. In "Is Besjaar betrouwbaar?" the bol.com source label may not match the
   product it links to; Seobility did not flag it.
+
+## 8. Pages with little text (Seobility, 2026-12-15)
+
+Seobility flagged 5 URLs under its 500-word minimum. Its counts leave out the header menu and form
+option lists, so they run about 200–380 words below a full-page count.
+
+| URL (Seobility count) | Fix | Dutch page words, before → after (full-page count) |
+|---|---|---|
+| /pages/contact-us (360) | Theme: "Veelgestelde vragen aan de klantenservice" block under the form, 6 answers (where is my order, shipping costs, returns, faulty product, does it fit, ordering for a business), each with a link where one exists | 573 → 848 |
+| /pages/zakelijk (487) | Theme: "Wat kun je zakelijk bestellen?" block after the 4 benefits (intro and 4 product-group cards) | 867 → 1009 |
+| /collections/accessoires (368) | Collection description: 2 new paragraphs (which hose to choose; does the replacement filter fit) between the existing first paragraph and the guide link | 690 → 831 |
+| /blogs/news?page=2 (456) | none: empty page 2, already unlinked and noindex,follow (section 4) | — |
+| /policies/contact-information (316) | none: legal page, kept as is | — |
+
+Theme (live theme 205785497927, commit bd93e71, published):
+- `sections/main-contact.liquid`: new `<section class="bjq-help">` after the contact layout. Text in
+  `locales/*.json` under `besjaar_ui.contact.help_*` (21 keys, nl/en/de/fr/es; tone as the other
+  contact strings: je / you / du / vous / tú). Links go through `localized-internal-url`: track order,
+  shipping policy, refund policy, `blogs['gids']`, `pages['zakelijk']`.
+- `assets/besjaar-contact-wow.css`: styles appended. The help block has an extra 104px top margin
+  because the support panel is shifted down by `top:104px` (besjaar-ui-pages.css) without taking space.
+- `sections/besjaar-b2b.liquid`: `t_range_*` and `t_r1t`–`t_r4c` assigns in all 5 language branches,
+  the block markup and 2 CSS lines.
+- Facts come from the store: shipping and refund policies, terms (12 months warranty), product titles.
+
+Collection and translations (Admin API, each write diffed against the read before):
+- Accessoires description now has 4 paragraphs; first and last paragraphs unchanged. The en/de/fr/es
+  translations were one outdated sentence each and are now full translations with localized guide links.
+- Refund policy: en/de/fr/es translations now link the localized contact page instead of
+  /pages/contact-us (a redirect). Only the href changed. The Dutch policy could not be changed:
+  the API connection lacks the `write_legal_policies` permission, so its contact-form link still goes
+  to /pages/contact-us and has to be changed in Shopify admin.
+
+Live check (15 pages: 3 pages in nl/en/de/fr/es, cache-buster, all 200, no challenge pages): the help
+block is on all 5 contact pages and the range block on all 5 zakelijk pages. All 25 help-block links
+return 200 without a redirect. The refund policy translations link /en/pages/contact-us,
+/de/pages/kontakt, /fr/pages/nous-contacter and /es/pages/contacto.
+
+Open points:
+- Accessoires: the Seobility estimate is about 509 words, just over the threshold.
+- Address mismatch: contact page and contact-information policy say Dr. A.F. Philipsweg 37 B, 9403 AD
+  Assen; the legal notice ("Fysiek adres") and the return address say Elbestraat 113, 9406 SV Assen.
+  The en/de/fr/es refund policy translations name "Besjaar" as the return addressee, the Dutch
+  "Univex B.V.".
+- 2 draft glijstang products are in the accessoires collection; the new text does not mention them.
