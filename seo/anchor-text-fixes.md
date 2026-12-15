@@ -263,3 +263,37 @@ Over ons pages (/de/pages/ueber-uns, /fr/pages/a-propos, /es/pages/sobre-nosotro
 theme's about section: they show the page's own translated content under the H1 "Über uns",
 "À propos de nous", "Sobre nosotros". So the new about.lead lines are stored but not shown there.
 On those pages "über" and "propos" appear only outside the main text (navigation).
+
+## 6. Keywords from page title not found in text (Seobility, crawl 2026-11-19)
+
+12 URLs, 10 distinct texts (blog page 2 shares the page-1 intro). Titles were left unchanged; each
+page got the missing title words in one sentence near the top. Done 2026-12-15.
+
+Report URL /pages/contact-us redirects to /pages/contact, /collections/showerhead to
+/collections/douchekoppen; the changes are on the target pages.
+
+Theme (committed as version 67c7871, published 2026-12-15):
+- Gids + page 2 (locales/nl.json, Gids intro): "Praktische, eerlijke gidsen en advies van Besjaar ..."
+- Nieuws + page 2 (sections/main-blog.liquid, blog_intro_override): "Douchetips en productnieuws van
+  Besjaar: ..." (was "nieuws")
+- Zakelijk (sections/besjaar-b2b.liquid, NL t_intro): "Besjaar levert B2B aan retailers,
+  installateurs, ..." (was "Voor retailers, ...")
+- /de homepage (sections/besjaar-wow-hero.liquid, de v_text): "Wassersparende Duschköpfe mit hohem
+  Druck und 3 oder 10 Strahlarten, ..."
+
+Store content (Admin API; each diffed against the text read just before, only the one sentence changed):
+- Page contact: "Voor productadvies of vragen aan de klantenservice kunt u gerust contact met ons
+  opnemen via het contactformulier."
+- Page reviews: "... waar die reviews en ervaringen vandaan komen ..." (was "beoordelingen")
+- Collection douchekoppen: "Een nieuwe douchekop kopen? Besjaar douchekoppen zijn waterbesparend en
+  geven toch een volle, krachtige straal ..."
+- Collection douchesets: "Besjaar heeft twee regendouchesets, in chroom en in mat zwart."
+- Product besjaar-design-doucheset-mat-zwart: "... onze meest futuristische douche: een zwarte
+  regendoucheset met drukknoppen."
+- Article hond-wassen-onder-de-douche: "Hieronder staat het stappenplan, met de ..." (was "Besjaar
+  zet de stappen op een rij")
+
+Live check (12 URLs, cache-buster, no challenge pages): all 200; no title word missing from the main
+text on any of them. The H1 check gives the same result as before the change (nothing new missing).
+
+The en/de/fr/es body translations of the 6 store records are now marked outdated (24 translations).
