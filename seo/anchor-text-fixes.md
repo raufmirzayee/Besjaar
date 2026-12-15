@@ -395,3 +395,33 @@ Open points:
   The en/de/fr/es refund policy translations name "Besjaar" as the return addressee, the Dutch
   "Univex B.V.".
 - 2 draft glijstang products are in the accessoires collection; the new text does not mention them.
+
+## 9. Canonical points to 4XX (Ahrefs, crawl 2026-12-15)
+
+Ahrefs flagged 26 URLs: the English silver filter shower head with hose
+(`/en/products/besjaar-shower-head-with-hose-and-filter-10-modes-silver`) with Shopify's search-tracking
+parameters (`?_pos=…&_sid=…&_ss=r`), found on `/en/search?q=…` pages. All canonicalise to the clean
+product URL, which Ahrefs saw as 429 (too many requests: Shopify throttled the crawler). Checked live:
+the product URL returns 200, is indexable and has a self-canonical, so no canonical was broken.
+
+How crawlers got there: every page's header links 5 popular search terms; search pages are
+noindex,follow, and each links about 37 product URLs with tracking parameters. The language switcher
+keeps the query, so the same searches also appear under other language folders.
+
+Fix (live theme, commit c91c8b4, published): new `templates/robots.txt.liquid`, using Shopify's
+documented pattern. It outputs `robots.default_groups` unchanged and adds, for `User-agent: *`:
+`Disallow: /search`, `/en/search`, `/de/search`, `/fr/search`, `/es/search`. Explicit language
+folders rather than `/*/search`, which would also match any path containing "/search". Add a line
+if a language is added.
+
+Live check: 87 → 92 rules. The `*` group is identical apart from the 5 new lines at its end, the
+adsbot-google group is identical, and the Sitemap line is kept. Search pages still work for visitors
+(200). Not chosen: removing the tracking parameters from search results, because Shopify's search
+reports use them.
+
+Side effect: a custom robots template does not output Shopify's comment block (header notes pointing
+AI shopping agents to agents.md and the UCP endpoints, plus section comments). Crawlers ignore
+comments; `/agents.md`, `/.well-known/ucp` and `/sitemap.xml` still return 200. To return to
+Shopify's default exactly, delete `templates/robots.txt.liquid`.
+
+Ahrefs: lower the crawl speed (e.g. 1–2 requests per second) to avoid further 429s, then re-crawl.
