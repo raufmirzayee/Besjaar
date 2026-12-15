@@ -305,3 +305,48 @@ product es "...: una columna de ducha efecto lluvia negra con pulsadores", artic
 step-by-step guide, ...". The en/de/fr/es douchekoppen texts are shorter than the Dutch (no table or
 type/choice sections); only their first sentence was changed. Afterwards no translation of the 6
 records is outdated, and all 24 translated pages (200, no challenge page) show the new sentence.
+
+## 7. Problems with external links (Seobility, 2026-12-15)
+
+12 problems in the report. Each flagged link was opened and checked before deciding; fixes were
+approved on 2026-12-15. No theme change and no publish: all links are in article texts.
+
+| # | Flagged link | Problem | Fix |
+|---|---|---|---|
+| 1 | Milieu Centraal kluswijzer waterbesparende douchekop (pdf) | moved | new address `milieu-centraal.files.prepr.io/4rf2b29xt6q1/kluswijzer-waterbesparende-douchekop.pdf` (same pdf) |
+| 2 | Nidda Härtebereich des Trinkwassers 2024 (pdf) | 404 | 2025 version of the same notice (same hardness classes) |
+| 3 | pidpa.be/node/1655 | redirect | final address `pidpa.be/ons-aanbod/drinkwater/kwaliteit-uit-de-kraan` |
+| 4 | KWR, Hofman-Caris (pdf) | no response | same article on renovatietotaal.nl (2021-11-18, "Het drinkwater is al zacht, moet het nog zachter?"): 70 kg salt, 46 mg sodium, magnetic devices unproven |
+| 5 | hansgrohe Onderhoud_en_reiniging.pdf | 404 | hansgrohe cleaning guide `assets.hansgrohe.com/celum/web/cleaning-guide-en.pdf`; soak time corrected to "ongeveer vijf tot tien minuten" (the guide's wording) |
+| 6 | Wohnglück (descaling) | 410 | Kassa (BNNVARA) "Zwakke waterstraal tijdens het douchen? Zo maak je de douchekop kalkvrij"; vinegar advice changed to always diluted, 1 part vinegar to 3 parts water (was "puur of 1-op-1", 2 places) |
+| 7 | Farys hardness pdf (651) | 404, site blocks checks | link removed. Belgium article: the 5-class table is attributed to the Flemish water companies, the softener advice to Pidpa only. Glossary: Callmepower (`callmepower.be/nl/water/kwaliteit/hardheid`) replaces Farys |
+| 8 | WAF Schutzchlorung (pdf) | 404, no replacement | removed from the sources; the general sentence stays |
+| 9 | Topsector Energie (pdf) | moved behind a bot check | removed from the sources; the legionella advice is already sourced by GGD/RIVM |
+| 10 | Veolia "Calcaire chlore" (pdf) | document gone | dead link removed, text kept (Veolia's site blocks checks, so no unread replacement was linked) |
+| 11–12 | bol.com (home, product pages, comparison article) | 403 | no change: bol.com blocks crawlers; the links work for visitors |
+
+Dutch articles changed (Admin API, each diffed against the text read just before):
+douchekop-met-filter-belgie (3, 7), douchekop-ontkalken-azijn-of-citroenzuur (5, 6),
+douchekop-met-filter-duitsland (2, 8), douchekop-met-filter-frankrijk (10),
+douchen-boiler-warmtepomp-hoe-lang (1, 9), waterontharder-of-douchefilter (4), douche-woordenboek
+(1, 7), douchekop-kiezen (1), douchekop-lekt-oplossen (1), regendouche-of-handdouche (1),
+wat-kost-een-douchebeurt-emmertest (1).
+
+Translations: the en/de/fr/es body translations of all 11 articles got the same changes (44 writes,
+no userErrors), with the sentence changes in belgie and ontkalken translated to match, and the
+source labels adjusted (e.g. KWR label now "Renovatie Totaal, Dutch" / "Niederländisch" /
+"néerlandais" / "neerlandés"; glossary label "Callmepower – water hardness in Flanders (French
+degrees)" and equivalents). Writes that only swap the Milieu Centraal address were compared
+byte-for-byte with the read before: identical apart from the address.
+
+Live check (55 pages: 11 articles in nl/en/de/fr/es, cache-buster, all 200, no challenge pages):
+none of the flagged addresses appears any more (old Milieu Centraal, Nidda 2024, pidpa node, KWR,
+Onderhoud_en_reiniging, Wohnglück, farys.be, dein-waf, topsectorenergie, Veolia Calcaire pdf), and
+each new address appears once on every language version of its article.
+
+Open points:
+- Veolia: the France article still credits Veolia for 0.1–0.3 mg/l chlorine and the carafe tip,
+  now without a link. A possible replacement is the veolia.fr FAQ on chlorine taste; it could not
+  be opened from here (403), so it is not linked.
+- bol.com: unchanged. In "Is Besjaar betrouwbaar?" the bol.com source label may not match the
+  product it links to; Seobility did not flag it.
